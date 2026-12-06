@@ -25,7 +25,7 @@ import motion
 
 log = logging.getLogger("nestcam")
 HERE = os.path.dirname(os.path.abspath(__file__))
-COMFY_PY = r"C:\Users\me\ComfyUI\ComfyUI_windows_portable\python_embeded\python.exe"
+COMFY_PY = os.path.expanduser("~") + r"\ComfyUI\ComfyUI_windows_portable\python_embeded\python.exe"
 FFHQ = np.array([[192.98, 239.95], [318.90, 240.19], [256.63, 314.02], [201.26, 371.41], [313.09, 371.15]], np.float32)
 MODELS = ["scunet_color_real_psnr.pth", "RealESRGAN_x2plus.pth", "GFPGANv1.4.pth"]
 
