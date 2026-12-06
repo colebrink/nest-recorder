@@ -183,7 +183,7 @@ class Presence:
 
     def classify(self, car, bgr, bucket, cover, detector_works):
         """True/False, or None = can't tell (keep the current state).
-        Lesson from 2026-11-04 dawn: both cars "left" at 7:06 while parked. The night references stopped
+        Lesson learned at dawn: parked cars can look like they "left". The night references stopped
         matching as the light changed, "doesn't look like the reference" was read as "gone", and that wrong
         answer was then learned as the "away" picture. So: a car only counts as gone on positive evidence,
         and only confident readings are ever learned."""

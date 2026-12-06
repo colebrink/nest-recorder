@@ -1,5 +1,4 @@
-"""Our own motion events, because Google's person detection misses people at night (it missed a
-visitor on 2026-11-03). Twice a second the newest frame is compared with a slowly-updating
+"""Our own motion events, because Google's person detection misses people at night. Twice a second the newest frame is compared with a slowly-updating
 background; a person-sized moving blob that persists >= 2 s becomes a "motion" event: a yellow mark
 on the timeline and a best shot. Small blobs (noise, branches, rain) and whole-frame changes
 (headlights, the camera re-exposing) are ignored.

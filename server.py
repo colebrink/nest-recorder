@@ -35,7 +35,7 @@ TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": 
 
 def W(t):
     """Wall-clock epoch: this PC's local time encoded as UTC. The app formats with timeZone UTC, so every
-    device shows the same wall time even though Windows mislabels Alberta's (no-DST) offset."""
+    device shows the same wall time whatever time zone each device is set to."""
     return calendar.timegm(time.localtime(t)) + (t % 1) if t else t
 
 
