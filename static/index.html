@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Backyard</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav" id="nav"><span class="nav-title" id="navTitle">Live</span></header>
+
+<div class="segbar" id="segbar" hidden>
+  <div class="seg-ctl"><button data-tab="live" class="on">Live</button><button data-tab="timeline">Timeline</button><button data-tab="clips">Clips</button><button data-tab="faces">Faces</button></div>
+</div>
+<main id="views">
+  <!-- LIVE -->
+  <section class="view" id="view-live" data-title="Live">
+    <h1 class="large">Live</h1>
+    <div class="live-card" id="liveCard">
+      <video id="liveVid" muted playsinline autoplay disablepictureinpicture></video>
+      <img id="liveImg" alt="Live backyard camera" hidden>
+      <div class="live-pill" id="livePill"><span class="dot"></span>LIVE</div>
+      <div class="live-time" id="liveClock"></div>
+      <button class="live-fs" id="liveFs" aria-label="Full screen">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+    <div class="group">
+      <div class="row"><span class="row-label">Recording</span><span class="row-value" id="stRec">—</span></div>
+      <div class="row"><span class="row-label">People today</span><span class="row-value" id="stPeople">—</span></div>
+      <div class="row"><span class="row-label">Faces known</span><span class="row-value" id="stFaces">—</span></div>
+      <div class="row"><span class="row-label">Storage</span><span class="row-value" id="stDisk">—</span></div>
+    </div>
+    <div class="group" id="whoHome" hidden></div>
+    <div class="group">
+      <button class="row row-btn" id="btnZones"><span class="row-label accent">Gate &amp; parking spots</span></button>
+      <button class="row row-btn" id="btnSnap"><span class="row-label accent">Save snapshot</span></button>
+      <button class="row row-btn" id="btnPush"><span class="row-label accent" id="pushLabel">Turn on notifications</span></button>
+    </div>
+    <p class="footnote">Recording 24/7 to your PC. Footage is kept for <span id="stKeep">4</span> days; person clips are kept until you delete them.</p>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="view" id="view-timeline" data-title="Timeline" hidden>
+    <h1 class="large">Timeline</h1>
+    <div class="chips" id="dayChips"></div>
+    <div class="tl-player">
+      <video id="tlA" muted playsinline preload="auto"></video>
+      <video id="tlB" muted playsinline preload="auto" class="standby"></video>
+      <div class="tl-preview" id="tlPreview" hidden></div>
+      <div class="tl-time" id="tlTime">—</div>
+      <div class="tl-ctrl">
+        <button id="tlPlay" aria-label="Play"><svg viewBox="0 0 24 24"><path id="tlPlayIcon" d="M8 5v14l11-7z"/></svg></button>
+        <div class="tl-speed" id="tlSpeed"><button data-s="1" class="on">1×</button><button data-s="2">2×</button><button data-s="4">4×</button><button data-s="8">8×</button></div>
+        <span class="tl-right">
+          <button id="tlSave" aria-label="Save this clip"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
+          <button id="tlFs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </span>
+      </div>
+    </div>
+    <div class="scrub-wrap">
+      <div class="playhead"></div>
+      <div class="scrub" id="scrub"><div class="scrub-track" id="scrubTrack"></div></div>
+    </div>
+    <p class="footnote">Drag the strip to move through the day. It plays straight through from one clip to the next.</p>
+    <h2 class="section-h" id="momentsH" hidden>Moments</h2>
+    <div class="moments" id="moments"></div>
+  </section>
+
+  <!-- CLIPS -->
+  <section class="view" id="view-clips" data-title="Clips" hidden>
+    <h1 class="large">Clips</h1>
+    <div class="cards" id="clipCards"></div>
+    <p class="empty" id="clipsEmpty" hidden>No saved clips yet. Clips appear here when Google spots a person, or when you tap Save while watching.</p>
+  </section>
+
+  <!-- FACES -->
+  <section class="view" id="view-faces" data-title="Faces" hidden>
+    <h1 class="large">Faces</h1>
+    <h2 class="section-h" id="namedH" hidden>People</h2>
+    <div class="faces" id="namedFaces"></div>
+    <h2 class="section-h" id="unknownH" hidden>Not named yet</h2>
+    <div class="faces" id="unknownFaces"></div>
+    <p class="empty" id="facesEmpty" hidden>No faces yet. Faces are found automatically when someone is close enough to the camera — mostly in daylight.</p>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="live" class="on" aria-label="Live">
+    <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg><span>Live</span></button>
+  <button data-tab="timeline" aria-label="Timeline">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Timeline</span></button>
+  <button data-tab="clips" aria-label="Clips">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>Clips</span></button>
+  <button data-tab="faces" aria-label="Faces">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Faces</span></button>
+</nav>
+
+<!-- bottom sheet (player / face detail) -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grabber"></div>
+  <div id="sheetBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script src="zones.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+config.json
+client_secret.json
+token.json*
+auth.json
+vapid_private.pem
+push_subscriptions.json
+models/
+__pycache__/
+*.png
+!static/*.png
+*.bak*

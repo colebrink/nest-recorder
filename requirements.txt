@@ -1,0 +1,10 @@
+aiortc>=1.15
+av>=17
+cryptography>=50
+numpy>=2.4
+opencv-python>=5.0
+pillow>=12
+pywebpush>=2.5
+requests>=2.34
+# enhance_worker.py (optional "best shot" cleanup) runs in a separate Python with:
+#   torch, spandrel

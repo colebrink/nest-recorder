@@ -1,0 +1,10 @@
+{
+  "device_access_project": "YOUR_DEVICE_ACCESS_PROJECT_ID",
+  "gcp_project": "your-gcp-project",
+  "topic": "projects/your-gcp-project/topics/nest-events",
+  "out_dir": "D:\NestCam",
+  "keep_hours": 96,
+  "save_on": ["person"],
+  "app_url": "https://my-pc.tail0000.ts.net:8446/c",
+  "enhance": false
+}
